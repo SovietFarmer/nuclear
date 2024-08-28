@@ -17,6 +17,7 @@ const auras = {
 }
 
 export class DeathKnightFrostBehavior extends Behavior {
+  name = "Frost DK PVE";
   context = BehaviorContext.Any; // PVP ?
   specialization = Specialization.DeathKnight.Frost;
   version = wow.GameVersion.Retail;
@@ -25,9 +26,12 @@ export class DeathKnightFrostBehavior extends Behavior {
     return new bt.Decorator(
       ret => !spell.isGlobalCooldown(),
       new bt.Selector(
+        common.waitForNotMounted(),
         common.waitForTarget(),
         common.waitForCastOrChannel(),
         common.waitForFacing(),
+        spell.interrupt("Mind Freeze"),
+        spell.cast("Auto Attack", on => me.target, ret => me.spellInfo.autoAttackTarget.isNull),
         spell.cast("Death Strike", ret => me.pctHealth < 95 && me.hasAura(auras.darkSuccor)),
         spell.cast("Death Strike", ret => me.pctHealth < 65 && me.power > 35),
         spell.cast("Frost Strike", ret => this.checkFrostStrikeKeepUpBuffs()),
