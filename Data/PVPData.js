@@ -110,10 +110,22 @@ export const disarmArenaPvP = {
 
 // Spells to reflect, categorized by type
 export const pvpReflect = {
+  // Damage spells
   203286: { type: "Damage", name: "Greater Pyroblast" },
+  11366: { type: "Damage", name: "Pyroblast" },
   116858: { type: "Damage", name: "Chaos Bolt" },
+  403629: { type: "Damage", name: "Chaos Bolt" },
   323673: { type: "Damage", name: "Mindgames" },
+  375901: { type: "Damage", name: "Mindgames" },
+  323707: { type: "Damage", name: "Mindgames" },
+  323701: { type: "Damage", name: "Mindgames" },
+  375905: { type: "Damage", name: "Mindgames" },
+  375903: { type: "Damage", name: "Mindgames" },
+  375902: { type: "Damage", name: "Mindgames" },
+  323706: { type: "Damage", name: "Mindgames" },
   323764: { type: "Damage", name: "Convoke" },
+  34914: { type: "Damage", name: "Vampiric Touch" },
+  // Polymorph variants
   118: { type: "Incapacitate", name: "Polymorph" },
   28271: { type: "Incapacitate", name: "Polymorph (Turtle)" },
   28272: { type: "Incapacitate", name: "Polymorph (Pig)" },
@@ -131,6 +143,7 @@ export const pvpReflect = {
   391622: { type: "Incapacitate", name: "Polymorph (Duck)" },
   321395: { type: "Incapacitate", name: "Polymorph (Mawrat)" },
   460392: { type: "Incapacitate", name: "Polymorph (Mosswool)" },
+  // Hex variants
   51514: { type: "Incapacitate", name: "Hex" },
   210873: { type: "Incapacitate", name: "Hex (Compy)" },
   211004: { type: "Incapacitate", name: "Hex (Spider)" },
@@ -140,6 +153,7 @@ export const pvpReflect = {
   277778: { type: "Incapacitate", name: "Hex (Zandalari Tendonripper)" },
   277784: { type: "Incapacitate", name: "Hex (Wicker Mongrel)" },
   309328: { type: "Incapacitate", name: "Hex (Living Honey)" },
+  // Other incapacitates
   20066: { type: "Incapacitate", name: "Repentance" },
   217832: { type: "Incapacitate", name: "Imprison (Honor)" },
   221527: { type: "Incapacitate", name: "Imprison (Honor 2)" },
@@ -152,6 +166,7 @@ export const pvpReflect = {
   9484: { type: "Incapacitate", name: "Shackle Undead" },
   107079: { type: "Incapacitate", name: "Quaking Palm" },
   197214: { type: "Incapacitate", name: "Sundering" },
+  // Disorients
   5782: { type: "Disorient", name: "Fear" },
   118699: { type: "Disorient", name: "Fear" },
   130616: { type: "Disorient", name: "Fear (Horrify)" },
@@ -294,8 +309,10 @@ export const pvpImmunityBuffs = {
   642: "Divine Shield"
 };
 
-// Original spell blacklist
+// SW:D blacklist (enemy-castable spells only - NOT self-CC like Cyclone)
+// Fade has its own superset list
 export const spellBlacklist = {
+  // Polymorph variants
   61305: "Polymorph (Cat)",
   161354: "Polymorph (Monkey)",
   161355: "Polymorph (Penguin)",
@@ -314,6 +331,7 @@ export const spellBlacklist = {
   383121: "Mass Polymorph",
   321395: "Polymorph (Mawrat)",
   61025: "Polymorph (Serpent)",
+  // Hex variants
   211015: "Hex (Cockroach)",
   210873: "Hex (Compy)",
   269352: "Hex (Skeletal Hatchling)",
@@ -324,39 +342,13 @@ export const spellBlacklist = {
   211010: "Hex (Snake)",
   211004: "Hex (Spider)",
   196942: "Hex (Voodoo Totem)",
+  // Fear variants
   360806: "Sleep walk",
   5782: "Fear",
   118699: "Fear",
   130616: "Fear (Horrify)",
+  // Other enemy-castable
   20066: "Repentance",
-  217832: "Imprison (Honor)",
-  221527: "Imprison (Honor 2)",
-  99: "Incapacitating Roar",
-  33786: "Cyclone",
-  5246: "Intimidating Shout",
-  316593: "Intimidating Shout (Menace)",
-  316595: "Intimidating Shout (Menace 2)",
-  1513: "Scare Beast",
-  31661: "Dragon's Breath",
-  105421: "Blinding Light",
-  207685: "Sigil of Misery",
-  207167: "Blinding Sleet",
-  6358: "Seduction",
-  261589: "Seduction 2",
-  5484: "Howl of Terror",
-  710: "Banish",
-  9484: "Shackle Undead",
-  378441: "Time Stop",
-  115078: "Paralysis",
-  357768: "Paralysis 2",
-  107079: "Quaking Palm",
-  197214: "Sundering",
-  10326: "Turn Evil",
-  198909: "Song of Chi-ji",
-  202274: "Hot Trub",
-  205364: "Dominate Mind",
-  331866: "Agent of Chaos",
-  324263: "Sulfuric Emission",
 };
 
 export const spellReflectBlacklist = {
