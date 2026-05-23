@@ -109,10 +109,7 @@ export class WarriorArmsPVE extends Behavior {
       spell.cast("Overpower", on => me.target, ret => this.shouldCastOverpower()),
 
       // Mortal Strike fallback
-      spell.cast("Mortal Strike", on => me.target),
-
-      // Slam filler
-      spell.cast("Slam", on => me.target, ret => this.shouldSlam())
+      spell.cast("Mortal Strike", on => me.target)
     );
   }
 
@@ -141,10 +138,7 @@ export class WarriorArmsPVE extends Behavior {
       spell.cast("Mortal Strike", on => me.target, ret => this.isColossusBuild()),
 
       // Overpower
-      spell.cast("Overpower", on => me.target, ret => this.shouldCastOverpower()),
-
-      // Slam filler
-      spell.cast("Slam", on => me.target, ret => this.shouldSlam())
+      spell.cast("Overpower", on => me.target, ret => this.shouldCastOverpower())
     );
   }
 
@@ -208,10 +202,6 @@ export class WarriorArmsPVE extends Behavior {
 
   shouldCastOverpower() {
     return spell.isSpellKnown("Overpower") && !spell.isOnCooldown("Overpower");
-  }
-
-  shouldSlam() {
-    return me.powerByType(PowerType.Rage) >= 60;
   }
 
   shouldExecute() {
